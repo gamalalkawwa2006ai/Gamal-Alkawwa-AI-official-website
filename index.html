@@ -54,7 +54,8 @@ footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid va
 .hidden{display:none!important}
 .admin{border-color:var(--accent)!important}
 .request-card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;text-align:right}
-.media{width:100%;border-radius:12px;max-height:280px;object-fit:cover;background:#09162a}
+.media{width:100%;border-radius:12px;max-height:280px;object-fit:cover;background:#09162a;-webkit-user-drag:none;user-select:none}
+iframe.media{height:340px;max-height:none;border:0}
 select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#09162a;color:#fff}
 </style>
 </head>
@@ -258,15 +259,17 @@ document.getElementById("settingsForm").addEventListener("submit",async e=>{e.pr
 const catIcon={pdf:"📄",image:"🖼️",video:"🎬",presentation:"📊"};
 let libraryItems=[],libraryFilter="all";
 function mediaHtml(it){
- if(it.category==="image")return `<img class="media" src="${esc(it.file_url)}" alt="${esc(it.title)}" loading="lazy">`;
- if(it.category==="video")return `<video class="media" src="${esc(it.file_url)}" controls preload="metadata"></video>`;
+ if(it.category==="image")return `<img class="media protected-media" src="${esc(it.file_url)}" alt="${esc(it.title)}" loading="lazy" draggable="false">`;
+ if(it.category==="video")return `<video class="media protected-media" src="${esc(it.file_url)}" controls controlsList="nodownload" disablepictureinpicture preload="metadata"></video>`;
+ if(it.category==="pdf")return `<iframe class="media" src="${esc(it.file_url)}#toolbar=0&navpanes=0" title="${esc(it.title)}" loading="lazy"></iframe>`;
+ if(it.category==="presentation")return `<iframe class="media" src="https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(it.file_url)}" title="${esc(it.title)}" loading="lazy"></iframe>`;
  return `<div class="symbol">${catIcon[it.category]||"📁"}</div>`;
 }
 function renderLibrary(){
  const box=document.getElementById("libraryGrid");
  const items=libraryItems.filter(i=>libraryFilter==="all"||i.category===libraryFilter);
  if(!items.length){box.innerHTML='<p class="muted">لا توجد ملفات في هذا القسم بعد.</p>';return}
- box.innerHTML=items.map(it=>`<article class="card">${mediaHtml(it)}<h3>${esc(it.title)}</h3><p>${esc(it.description||"")}</p><a class="btn" href="${esc(it.file_url)}" target="_blank" rel="noopener">${it.category==="video"||it.category==="image"?"فتح / مشاهدة":"فتح / تحميل"}</a>${isAdmin?` <button class="btn secondary" type="button" data-del-library="${esc(it.id)}">حذف</button>`:""}</article>`).join("");
+ box.innerHTML=items.map(it=>`<article class="card">${mediaHtml(it)}<h3>${esc(it.title)}</h3><p>${esc(it.description||"")}</p>${isAdmin?`<a class="btn" href="${esc(it.file_url)}" target="_blank" rel="noopener">فتح / تحميل</a> <button class="btn secondary" type="button" data-del-library="${esc(it.id)}">حذف</button>`:'<p class="muted">👁️ للمشاهدة فقط</p>'}</article>`).join("");
  box.querySelectorAll("button[data-del-library]").forEach(b=>b.onclick=async()=>{const it=libraryItems.find(x=>x.id===b.dataset.delLibrary);if(!confirm("حذف هذا الملف من المكتبة؟"))return;if(it&&it.file_path)await db.storage.from("site-files").remove([it.file_path]);await db.from("library_items").delete().eq("id",b.dataset.delLibrary);loadLibrary()});
 }
 async function loadLibrary(){if(!db)return;const {data,error}=await db.from("library_items").select("*").order("created_at",{ascending:false});if(error)return;libraryItems=data||[];renderLibrary()}
@@ -292,7 +295,7 @@ document.getElementById("libraryForm").addEventListener("submit",async e=>{
 let projectItems=[];
 function renderProjects(){
  const box=document.getElementById("projectsGrid");if(!projectItems.length)return;
- box.innerHTML=projectItems.map(pr=>`<article class="card">${pr.image_url?`<img class="media" src="${esc(pr.image_url)}" alt="${esc(pr.title)}" loading="lazy">`:'<div class="symbol">🚀</div>'}<h3>${esc(pr.title)}</h3>${pr.category?`<p class="muted">${esc(pr.category)}</p>`:""}<p>${esc(pr.description||"")}</p>${pr.link_url?`<a class="btn" href="${esc(pr.link_url)}" target="_blank" rel="noopener">عرض المشروع</a>`:""}${isAdmin?` <button class="btn secondary" type="button" data-del-project="${esc(pr.id)}">حذف</button>`:""}</article>`).join("");
+ box.innerHTML=projectItems.map(pr=>`<article class="card">${pr.image_url?`<img class="media" src="${esc(pr.image_url)}" alt="${esc(pr.title)}" loading="lazy">`:'<div class="symbol">🚀</div>'}<h3>${esc(pr.title)}</h3>${pr.category?`<p class="muted">${esc(pr.category)}</p>`:""}<p>${esc(pr.description||"")}</p>${pr.link_url&&isAdmin?`<a class="btn" href="${esc(pr.link_url)}" target="_blank" rel="noopener">عرض المشروع</a>`:""}${isAdmin?` <button class="btn secondary" type="button" data-del-project="${esc(pr.id)}">حذف</button>`:""}</article>`).join("");
  box.querySelectorAll("button[data-del-project]").forEach(b=>b.onclick=async()=>{if(!confirm("حذف هذا المشروع؟"))return;await db.from("projects").delete().eq("id",b.dataset.delProject);loadProjects()});
 }
 async function loadProjects(){if(!db)return;const {data,error}=await db.from("projects").select("*").order("created_at",{ascending:false});if(error)return;projectItems=data||[];renderProjects()}
@@ -306,6 +309,8 @@ document.getElementById("projectForm").addEventListener("submit",async e=>{
   e.target.reset();st.textContent="تمت إضافة المشروع بنجاح.";loadProjects();
  }catch(err){st.textContent="تعذر إضافة المشروع. تأكد أن إعداد المشاريع تم تشغيله في قاعدة البيانات."}
 });
+document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest("#library,#projects"))e.preventDefault()});
+document.addEventListener("dragstart",e=>{if(e.target.classList&&e.target.classList.contains("protected-media"))e.preventDefault()});
 loadLibrary();loadProjects();
 loadSettings();
 (async()=>{if(db){const {data}=await db.auth.getSession();if(data.session){enterAdmin();return}}if(sessionStorage.getItem("gamal_ai_role")==="client")enterClient()})();
