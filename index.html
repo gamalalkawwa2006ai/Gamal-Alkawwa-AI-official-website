@@ -72,6 +72,8 @@ select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);b
   <form id="adminLoginForm" class="hidden">
     <input type="email" name="email" autocomplete="username" placeholder="Gmail الخاص بمدير الموقع" required>
     <button class="btn" type="submit">إرسال رابط الدخول إلى Gmail</button>
+    <input type="password" id="adminPassword" autocomplete="current-password" placeholder="أو ادخل بكلمة السر التي وضعتها في Supabase">
+    <button class="btn secondary" type="button" id="passwordLogin">دخول بكلمة السر</button>
     <button class="btn secondary" type="button" id="backToChoice">رجوع</button>
     <p class="muted" id="adminLoginStatus" role="status"></p>
   </form>
@@ -226,6 +228,16 @@ document.getElementById("adminLoginForm").addEventListener("submit",async e=>{
   if(error){st.textContent="تعذر إرسال الرابط. تأكد أن هذا هو Gmail الأدمن المسجل.";return}
   st.textContent="أرسلنا رابط دخول آمناً إلى Gmail الخاص بك. افتحه من بريدك وستدخل مباشرة كأدمن.";
 });
+document.getElementById("passwordLogin").onclick=async()=>{
+  const st=document.getElementById("adminLoginStatus");if(!db){st.textContent="لم تُربط قاعدة البيانات بعد.";return}
+  const email=document.querySelector('#adminLoginForm input[name="email"]').value;
+  const password=document.getElementById("adminPassword").value;
+  if(!email||!password){st.textContent="اكتب الإيميل وكلمة السر أولاً.";return}
+  st.textContent="جارٍ تسجيل الدخول...";
+  const {error}=await db.auth.signInWithPassword({email,password});
+  if(error){st.textContent="كلمة السر غير صحيحة لهذا الإيميل.";return}
+  enterAdmin();
+};
 logout.onclick=async e=>{e.preventDefault();if(db)await db.auth.signOut();location.reload()};
 document.getElementById("requestForm").addEventListener("submit",async e=>{
   e.preventDefault();const st=document.getElementById("requestStatus");
