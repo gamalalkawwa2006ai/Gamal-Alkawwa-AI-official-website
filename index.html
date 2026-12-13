@@ -217,7 +217,10 @@ const db = configured ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPAB
 const gate=document.getElementById("gate"), adminSection=document.getElementById("admin"), adminNav=document.getElementById("adminNav"), logout=document.getElementById("logout");
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
 function enterClient(){gate.classList.add("hidden");sessionStorage.setItem("gamal_ai_role","client")}
-let isAdmin=false;function enterAdmin(){isAdmin=true;gate.classList.add("hidden");adminSection.classList.remove("hidden");adminNav.classList.remove("hidden");logout.classList.remove("hidden");loadRequests();loadLibrary();loadProjects()}
+let isAdmin=false;const MANAGER_EMAILS=["gamalalkawwa2012@gmail.com","gamalalkawwa2003@gmail.com"];
+function isManagerEmail(email){return MANAGER_EMAILS.includes(String(email||"").trim().toLowerCase())}
+function enterAdmin(){isAdmin=true;gate.classList.add("hidden");adminSection.classList.remove("hidden");adminNav.classList.remove("hidden");logout.classList.remove("hidden");loadRequests();loadLibrary();loadProjects()}
+async function enterAdminIfManager(user){if(user&&isManagerEmail(user.email)){enterAdmin();return true}if(db)await db.auth.signOut();document.getElementById("gateChoice").classList.add("hidden");document.getElementById("adminLoginForm").classList.remove("hidden");document.getElementById("adminLoginStatus").textContent="هذا الحساب ليس مدير الموقع. ادخل بأحد إيميلي المدير المعتمدين.";return false}
 document.getElementById("enterClient").onclick=enterClient;
 document.getElementById("showAdminLogin").onclick=()=>{document.getElementById("gateChoice").classList.add("hidden");document.getElementById("adminLoginForm").classList.remove("hidden")};
 document.getElementById("backToChoice").onclick=()=>{document.getElementById("gateChoice").classList.remove("hidden");document.getElementById("adminLoginForm").classList.add("hidden")};
@@ -235,9 +238,9 @@ document.getElementById("passwordLogin").onclick=async()=>{
   const password=document.getElementById("adminPassword").value;
   if(!email||!password){st.textContent="اكتب الإيميل وكلمة السر أولاً.";return}
   st.textContent="جارٍ تسجيل الدخول...";
-  const {error}=await db.auth.signInWithPassword({email,password});
+  const {data,error}=await db.auth.signInWithPassword({email,password});
   if(error){st.textContent="كلمة السر غير صحيحة لهذا الإيميل.";return}
-  enterAdmin();
+  await enterAdminIfManager(data.user);
 };
 document.getElementById("googleLogin").onclick=async()=>{
   const st=document.getElementById("adminLoginStatus");if(!db){st.textContent="لم تُربط قاعدة البيانات بعد.";return}
@@ -332,7 +335,7 @@ document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closes
 document.addEventListener("dragstart",e=>{if(e.target.classList&&e.target.classList.contains("protected-media"))e.preventDefault()});
 loadLibrary();loadProjects();
 loadSettings();
-(async()=>{if(db){const {data}=await db.auth.getSession();if(data.session){enterAdmin();return}}if(sessionStorage.getItem("gamal_ai_role")==="client")enterClient()})();
+(async()=>{if(db){const {data}=await db.auth.getSession();if(data.session){await enterAdminIfManager(data.session.user);return}}if(sessionStorage.getItem("gamal_ai_role")==="client")enterClient()})();
 </script>
 </body>
 </html>
