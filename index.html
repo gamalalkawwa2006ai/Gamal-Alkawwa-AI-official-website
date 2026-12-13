@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081225">
+<meta name="description" content="Gamal Alkawwa AI: تدريب واستشارات ومواد تعليمية في الذكاء الاصطناعي للأفراد والمؤسسات.">
+<meta property="og:title" content="Gamal Alkawwa AI">
+<meta property="og:description" content="تدريب واستشارات ومواد تعليمية في الذكاء الاصطناعي.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gamalalkawwa2006ai.github.io/Gamal-Alkawwa-AI-official-website/">
+<meta property="og:image" content="https://gamalalkawwa2006ai.github.io/Gamal-Alkawwa-AI-official-website/Gamal-Alkawwa-AI-official-website/logo.svg">
+<link rel="icon" href="logo.svg">
+<title>Gamal Alkawwa AI</title>
+<style>
+:root{--bg:#081225;--panel:#111f38;--panel2:#172945;--text:#f4f7ff;--muted:#aab8d0;--accent:#39d6c5;--line:#2a3c59}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 80% 0,#172b50,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}
+header{position:sticky;top:0;z-index:20;background:#081225ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px);padding:12px 5%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:bold;color:var(--accent)}
+.brand img{width:52px;height:52px;object-fit:contain}
+.brand span{color:#fff}.menu{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.menu a:hover{color:var(--accent)}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:25px;padding:28px 5%}
+.sidebar{position:sticky;top:95px;height:max-content;display:grid;gap:14px}
+.key{border:1px solid #3a5275;border-radius:15px;padding:13px;background:linear-gradient(145deg,#263e62,#101c32);color:#edf5ff;text-align:center;box-shadow:0 7px 0 #07101f;transition:transform .2s}
+.key:hover{transform:translateY(-4px);border-color:var(--accent)}
+.key b{display:block;font-size:14px}.key small{display:block;color:#b8cbe0;font-size:11px}.key-icon{display:block;font-size:27px}
+main{min-width:0}
+.hero{scroll-margin-top:100px;min-height:360px;border:1px solid var(--line);border-radius:25px;padding:45px;display:flex;align-items:center;justify-content:space-between;gap:25px;background:linear-gradient(120deg,#172c4b,#101a30 65%,#123b49)}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.3;margin:8px 0}.hero p{color:var(--muted);max-width:600px}
+.eyebrow{color:var(--accent);font-weight:bold}
+.hero-logo{width:210px;max-width:35vw;object-fit:contain;filter:drop-shadow(0 0 35px #39d6c555)}
+.btn{display:inline-block;border:0;border-radius:12px;padding:11px 20px;background:var(--accent);color:#071625;font-weight:bold;cursor:pointer;margin:4px 2px}
+.btn.secondary{background:#243957;color:#fff;border:1px solid #49617f}
+section.content{margin-top:25px;padding:28px;border:1px solid var(--line);background:#101d33d9;border-radius:20px;scroll-margin-top:100px}
+h2{margin-top:0}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{padding:19px;border-radius:16px;background:var(--panel2);border:1px solid var(--line)}
+.symbol{font-size:28px}
+form{display:grid;gap:12px;max-width:650px}
+input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#09162a;color:#fff}
+textarea{min-height:110px;resize:vertical}
+.note{font-size:13px;color:#b8c6da;background:#192b46;padding:13px;border-radius:12px;border:1px solid #2b4266}
+footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid var(--line);margin-top:30px}
+.logo-fixed{position:fixed;right:14px;bottom:14px;width:92px;z-index:50;pointer-events:none;filter:drop-shadow(0 4px 14px #000a)}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{position:static;grid-template-columns:repeat(2,1fr)}.hero{padding:28px}.hero-logo{display:none}}
+
+.gate{position:fixed;inset:0;z-index:100;background:rgba(5,12,24,.96);display:flex;align-items:center;justify-content:center;padding:20px}
+.gate-box{width:100%;max-width:480px;background:linear-gradient(160deg,#152642,#0b1526);border:1px solid var(--accent);border-radius:24px;padding:30px;text-align:center}
+.gate-box img{width:110px;height:110px;object-fit:contain}
+.gate-choice{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.hidden{display:none!important}
+.admin{border-color:var(--accent)!important}
+.request-card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;text-align:right}
+select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#09162a;color:#fff}
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+ <div class="gate-box">
+  <img src="logo.svg" alt="شعار Gamal Alkawwa AI">
+  <h2>Gamal Alkawwa AI</h2>
+  <p class="muted">اختر طريقة الدخول</p>
+  <div class="gate-choice" id="gateChoice">
+    <button class="btn" id="enterClient" type="button">👤 عميل / زائر</button>
+    <button class="btn secondary" id="showAdminLogin" type="button">🛡️ مدير الموقع</button>
+  </div>
+  <form id="adminLoginForm" class="hidden">
+    <input type="email" name="email" autocomplete="username" placeholder="Gmail الخاص بمدير الموقع" required>
+    <button class="btn" type="submit">إرسال رابط الدخول إلى Gmail</button>
+    <button class="btn secondary" type="button" id="backToChoice">رجوع</button>
+    <p class="muted" id="adminLoginStatus" role="status"></p>
+  </form>
+ </div>
+</div>
+<header>
+  <a class="brand" href="#home"><img src="logo.svg" alt="شعار Gamal Alkawwa AI">Gamal Alkawwa <span>AI</span></a>
+  <nav class="menu"><a href="#home">الرئيسية</a><a href="#training">التدريب</a><a href="#projects">المشاريع</a><a href="#contact">طلب / استشارة</a><a href="#admin" id="adminNav" class="hidden">إدارة الموقع</a><a href="#" id="logout" class="hidden">خروج</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <a class="key" href="#home"><span class="key-icon">⌂</span><b>الرئيسية</b><small>مرحباً بك</small></a>
+  <a class="key" href="#training"><span class="key-icon">🎓</span><b>البرامج التدريبية</b><small>الدورات والورش</small></a>
+  <a class="key" href="#projects"><span class="key-icon">🚀</span><b>نماذج المشاريع</b><small>أعمالنا</small></a>
+  <a class="key" href="#library"><span class="key-icon">📚</span><b>مكتبة الملفات</b><small>مواد تعليمية</small></a>
+  <a class="key" href="#ai"><span class="key-icon">🤖</span><b>أدوات الذكاء الاصطناعي</b><small>روابط مهمة</small></a>
+  <a class="key" href="#contact"><span class="key-icon">✉️</span><b>تواصل معنا</b><small>أرسل رسالة</small></a>
+</aside>
+<main>
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">نحو مستقبل أكثر ذكاءً</div>
+    <h1 id="heroTitle">Gamal Alkawwa AI</h1>
+    <p id="heroDescription">نساعد الأفراد والمؤسسات على اكتشاف إمكانات الذكاء الاصطناعي من خلال التدريب والاستشارات وإنتاج المحتوى والمواد التعليمية.</p>
+    <a class="btn" href="#training">اكتشف برامجنا</a>
+    <a class="btn secondary" href="#contact">تواصل معنا</a>
+  </div>
+  <img class="hero-logo" src="logo.svg" alt="شعار Gamal Alkawwa AI">
+</section>
+
+<section class="content" id="training">
+  <h2>🎓 البرامج التدريبية</h2>
+  <p class="muted">برامج تدريبية للأفراد والشركات والمؤسسات التعليمية.</p>
+  <div class="grid">
+    <article class="card"><div class="symbol">🤖</div><h3>أساسيات الذكاء الاصطناعي</h3><p>مقدمة عملية لفهم أدوات الذكاء الاصطناعي واستخداماتها.</p></article>
+    <article class="card"><div class="symbol">✍️</div><h3>هندسة الأوامر</h3><p>تعلم كتابة التعليمات وتحسين جودة النتائج.</p></article>
+    <article class="card"><div class="symbol">🏢</div><h3>الذكاء الاصطناعي للأعمال</h3><p>تطبيقات عملية لتطوير بيئة العمل والإنتاجية.</p></article>
+    <article class="card"><div class="symbol">📊</div><h3>إنتاج المحتوى التعليمي</h3><p>تطوير العروض والأنشطة والمواد التدريبية.</p></article>
+  </div>
+</section>
+
+<section class="content" id="projects">
+  <h2>🚀 نماذج المشاريع</h2>
+  <p class="muted">مساحة لعرض نماذج الأعمال والمواد المنفذة.</p>
+  <div class="grid">
+    <article class="card"><h3>مشاريع تعليمية</h3><p>نماذج لتوظيف الذكاء الاصطناعي في التعليم.</p></article>
+    <article class="card"><h3>مشاريع مؤسسية</h3><p>أفكار وحلول تساعد على تطوير إجراءات العمل.</p></article>
+    <article class="card"><h3>محتوى تفاعلي</h3><p>عروض ومواد تدريبية رقمية.</p></article>
+  </div>
+</section>
+
+<section class="content" id="library">
+  <h2>📚 مكتبة الملفات</h2>
+  <p class="muted">مواد تعليمية وملفات تدريبية في الذكاء الاصطناعي.</p>
+  <div class="grid">
+    <article class="card"><div class="symbol">📄</div><h3>ملفات PDF</h3><p>مذكرات وأدلة تدريبية.</p></article>
+    <article class="card"><div class="symbol">🖼️</div><h3>مواد مرئية</h3><p>تصاميم وصور تعليمية.</p></article>
+    <article class="card"><div class="symbol">🎬</div><h3>فيديو وعروض</h3><p>مقاطع تعليمية وشرائح تفاعلية.</p></article>
+  </div>
+</section>
+
+<section class="content" id="ai">
+  <h2>🤖 أدوات الذكاء الاصطناعي</h2>
+  <div class="grid">
+    <a class="card" href="https://chatgpt.com/" target="_blank" rel="noopener"><div class="symbol">✳️</div><h3>ChatGPT</h3><p>فتح ChatGPT</p></a>
+    <a class="card" href="https://gemini.google.com/" target="_blank" rel="noopener"><div class="symbol">✨</div><h3>Google Gemini</h3><p>فتح Gemini</p></a>
+  </div>
+</section>
+
+<section class="content" id="contact">
+  <h2>✉️ طلب أو استشارة</h2>
+  <p class="muted">أدخل بياناتك وسيصل طلبك إلى إدارة الموقع ويُحفظ لديها.</p>
+  <form id="requestForm">
+    <input name="name" autocomplete="name" placeholder="الاسم الكامل" required maxlength="120">
+    <input name="email" type="email" autocomplete="email" placeholder="البريد الإلكتروني" required maxlength="160">
+    <input name="phone" type="tel" autocomplete="tel" placeholder="رقم الهاتف مع رمز الدولة" maxlength="40">
+    <input name="country" placeholder="الدولة" maxlength="80">
+    <select name="request_type" required>
+      <option value="consultation">استشارة</option>
+      <option value="training">طلب تدريب</option>
+      <option value="project">طلب مشروع</option>
+      <option value="other">أخرى</option>
+    </select>
+    <textarea name="details" placeholder="اكتب تفاصيل الطلب أو الاستشارة..." required maxlength="3000"></textarea>
+    <button class="btn" type="submit">إرسال الطلب</button>
+    <p class="muted" id="requestStatus" role="status"></p>
+  </form>
+</section>
+<section class="content admin hidden" id="admin">
+  <h2>⚙️ إدارة الموقع — تحكم كامل</h2>
+  <p class="muted">أنت مدير الموقع ولك التحكم الكامل. العميل يطّلع على الموقع كاملاً للمشاهدة وإرسال طلب فقط، ولا تظهر له هذه الصفحة.</p>
+  <form id="settingsForm">
+    <input name="hero_title" placeholder="عنوان الصفحة الرئيسية">
+    <textarea name="hero_description" placeholder="وصف الصفحة الرئيسية"></textarea>
+    <label>اللون الأساسي <input type="color" name="accent" value="#39d6c5" style="width:70px;padding:2px"></label>
+    <label>لون الخلفية <input type="color" name="background" value="#081225" style="width:70px;padding:2px"></label>
+    <button class="btn" type="submit">حفظ إعدادات الموقع</button>
+    <p class="muted" id="settingsStatus" role="status"></p>
+  </form>
+  <h3>طلبات واستشارات العملاء</h3>
+  <button class="btn secondary" type="button" id="refreshRequests">تحديث الطلبات</button>
+  <div id="requestsList"><p class="muted">جارٍ التحميل...</p></div>
+</section>
+</main>
+</div>
+<footer>© <span id="year"></span> Gamal Alkawwa AI™ — جميع الحقوق محفوظة</footer>
+<img class="logo-fixed" src="logo.svg" alt="">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+const cfg = window.GAMAL_AI_CONFIG || {};
+const configured = cfg.SUPABASE_URL && cfg.SUPABASE_PUBLISHABLE_KEY && !cfg.SUPABASE_URL.includes("YOUR_");
+const db = configured ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_PUBLISHABLE_KEY) : null;
+const gate=document.getElementById("gate"), adminSection=document.getElementById("admin"), adminNav=document.getElementById("adminNav"), logout=document.getElementById("logout");
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+function enterClient(){gate.classList.add("hidden");sessionStorage.setItem("gamal_ai_role","client")}
+function enterAdmin(){gate.classList.add("hidden");adminSection.classList.remove("hidden");adminNav.classList.remove("hidden");logout.classList.remove("hidden");loadRequests()}
+document.getElementById("enterClient").onclick=enterClient;
+document.getElementById("showAdminLogin").onclick=()=>{document.getElementById("gateChoice").classList.add("hidden");document.getElementById("adminLoginForm").classList.remove("hidden")};
+document.getElementById("backToChoice").onclick=()=>{document.getElementById("gateChoice").classList.remove("hidden");document.getElementById("adminLoginForm").classList.add("hidden")};
+document.getElementById("adminLoginForm").addEventListener("submit",async e=>{
+  e.preventDefault();const st=document.getElementById("adminLoginStatus");
+  if(!db){st.textContent="لم تُربط قاعدة البيانات بعد.";return}
+  const d=new FormData(e.target);st.textContent="جارٍ إرسال رابط الدخول...";
+  const {error}=await db.auth.signInWithOtp({email:d.get("email"),options:{shouldCreateUser:false,emailRedirectTo:window.location.href.split("#")[0]}});
+  if(error){st.textContent="تعذر إرسال الرابط. تأكد أن هذا هو Gmail الأدمن المسجل.";return}
+  st.textContent="أرسلنا رابط دخول آمناً إلى Gmail الخاص بك. افتحه من بريدك وستدخل مباشرة كأدمن.";
+});
+logout.onclick=async e=>{e.preventDefault();if(db)await db.auth.signOut();location.reload()};
+document.getElementById("requestForm").addEventListener("submit",async e=>{
+  e.preventDefault();const st=document.getElementById("requestStatus");
+  if(!db){st.textContent="إرسال الطلبات غير مفعّل بعد، ربط قاعدة البيانات قيد الإعداد.";return}
+  const d=Object.fromEntries(new FormData(e.target).entries());st.textContent="جارٍ إرسال الطلب...";
+  const {error}=await db.from("requests").insert(d);
+  if(error){st.textContent="تعذر إرسال الطلب، حاول مرة أخرى.";return}
+  e.target.reset();st.textContent="تم استلام طلبك بنجاح، شكراً لتواصلك.";
+});
+async function loadRequests(){
+  const box=document.getElementById("requestsList");if(!db)return;
+  const {data,error}=await db.from("requests").select("*").order("created_at",{ascending:false});
+  if(error){box.innerHTML='<p class="muted">تعذر تحميل الطلبات. تأكد أن حسابك هو حساب مدير الموقع المصرح.</p>';return}
+  if(!data.length){box.innerHTML='<p class="muted">لا توجد طلبات حتى الآن.</p>';return}
+  box.innerHTML=data.map(r=>`<article class="request-card"><b>${esc(r.name)}</b> — ${esc(r.request_type)}<br><span class="muted">${esc(r.email)} ${esc(r.phone||"")} ${esc(r.country||"")}</span><p>${esc(r.details)}</p><small class="muted">${esc(new Date(r.created_at).toLocaleString("ar"))} | الحالة: ${esc(r.status)}</small><br><button class="btn secondary" data-id="${esc(r.id)}" data-status="in_progress">قيد المعالجة</button> <button class="btn" data-id="${esc(r.id)}" data-status="done">تم</button> <button class="btn secondary" data-delete="${esc(r.id)}">حذف</button></article>`).join("");
+  box.querySelectorAll("button[data-delete]").forEach(b=>b.onclick=async()=>{if(confirm("حذف هذا الطلب؟")){await db.from("requests").delete().eq("id",b.dataset.delete);loadRequests()}});
+  box.querySelectorAll("button[data-id]").forEach(b=>b.onclick=async()=>{await db.from("requests").update({status:b.dataset.status}).eq("id",b.dataset.id);loadRequests()});
+}
+document.getElementById("refreshRequests").onclick=loadRequests;
+async function loadSettings(){if(!db)return;const {data}=await db.from("site_settings").select("*").eq("id",1).maybeSingle();if(!data)return;
+ if(data.hero_title)document.getElementById("heroTitle").textContent=data.hero_title;
+ if(data.hero_description)document.getElementById("heroDescription").textContent=data.hero_description;
+ if(data.accent)document.documentElement.style.setProperty("--accent",data.accent);
+ if(data.background)document.documentElement.style.setProperty("--bg",data.background);
+ const f=document.getElementById("settingsForm");f.hero_title.value=data.hero_title||"";f.hero_description.value=data.hero_description||"";if(data.accent)f.accent.value=data.accent;if(data.background)f.background.value=data.background;}
+document.getElementById("settingsForm").addEventListener("submit",async e=>{e.preventDefault();const st=document.getElementById("settingsStatus");if(!db){st.textContent="قاعدة البيانات غير مفعلة بعد.";return}
+ const d=Object.fromEntries(new FormData(e.target).entries());const {error}=await db.from("site_settings").upsert({id:1,...d,updated_at:new Date().toISOString()});
+ st.textContent=error?"تعذر الحفظ. تأكد أنك مدير الموقع المصرح.":"تم حفظ إعدادات الموقع.";if(!error)loadSettings()});
+loadSettings();
+(async()=>{if(db){const {data}=await db.auth.getSession();if(data.session){enterAdmin();return}}if(sessionStorage.getItem("gamal_ai_role")==="client")enterClient()})();
+</script>
+</body>
+</html>
