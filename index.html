@@ -230,8 +230,9 @@ document.getElementById("requestForm").addEventListener("submit",async e=>{
   e.preventDefault();const st=document.getElementById("requestStatus");
   if(!db){st.textContent="إرسال الطلبات غير مفعّل بعد، ربط قاعدة البيانات قيد الإعداد.";return}
   const d=Object.fromEntries(new FormData(e.target).entries());st.textContent="جارٍ إرسال الطلب...";
-  const {error}=await db.from("requests").insert(d);
-  if(error){st.textContent="تعذر إرسال الطلب، حاول مرة أخرى.";return}
+  let ok=false;
+  try{const r=await fetch(cfg.SUPABASE_URL+"/rest/v1/requests",{method:"POST",headers:{"apikey":cfg.SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+cfg.SUPABASE_PUBLISHABLE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(d)});ok=r.ok}catch(err){ok=false}
+  if(!ok){st.textContent="تعذر إرسال الطلب، حاول مرة أخرى.";return}
   e.target.reset();st.textContent="تم استلام طلبك بنجاح، شكراً لتواصلك.";
 });
 async function loadRequests(){
