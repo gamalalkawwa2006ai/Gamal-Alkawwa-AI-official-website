@@ -74,6 +74,7 @@ select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);b
     <button class="btn" type="submit">إرسال رابط الدخول إلى Gmail</button>
     <input type="password" id="adminPassword" autocomplete="current-password" placeholder="أو ادخل بكلمة السر التي وضعتها في Supabase">
     <button class="btn secondary" type="button" id="passwordLogin">دخول بكلمة السر</button>
+    <button class="btn secondary" type="button" id="googleLogin">الدخول بحساب Google</button>
     <button class="btn secondary" type="button" id="backToChoice">رجوع</button>
     <p class="muted" id="adminLoginStatus" role="status"></p>
   </form>
@@ -237,6 +238,12 @@ document.getElementById("passwordLogin").onclick=async()=>{
   const {error}=await db.auth.signInWithPassword({email,password});
   if(error){st.textContent="كلمة السر غير صحيحة لهذا الإيميل.";return}
   enterAdmin();
+};
+document.getElementById("googleLogin").onclick=async()=>{
+  const st=document.getElementById("adminLoginStatus");if(!db){st.textContent="لم تُربط قاعدة البيانات بعد.";return}
+  st.textContent="جارٍ التحويل إلى Google...";
+  const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.href.split("#")[0]}});
+  if(error)st.textContent="دخول Google غير مفعّل بعد في إعدادات الموقع.";
 };
 logout.onclick=async e=>{e.preventDefault();if(db)await db.auth.signOut();location.reload()};
 document.getElementById("requestForm").addEventListener("submit",async e=>{
