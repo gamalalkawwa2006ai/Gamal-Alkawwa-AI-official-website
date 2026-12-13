@@ -9,7 +9,7 @@
 <meta property="og:description" content="تدريب واستشارات ومواد تعليمية في الذكاء الاصطناعي.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gamalalkawwa2006ai.github.io/Gamal-Alkawwa-AI-official-website/">
-<meta property="og:image" content="https://gamalalkawwa2006ai.github.io/Gamal-Alkawwa-AI-official-website/Gamal-Alkawwa-AI-official-website/logo.svg">
+<meta property="og:image" content="https://gamalalkawwa2006ai.github.io/Gamal-Alkawwa-AI-official-website/logo.svg">
 <link rel="icon" href="logo.svg">
 <title>Gamal Alkawwa AI</title>
 <style>
@@ -54,6 +54,7 @@ footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid va
 .hidden{display:none!important}
 .admin{border-color:var(--accent)!important}
 .request-card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;text-align:right}
+.media{width:100%;border-radius:12px;max-height:280px;object-fit:cover;background:#09162a}
 select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#09162a;color:#fff}
 </style>
 </head>
@@ -114,7 +115,7 @@ select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);b
 <section class="content" id="projects">
   <h2>🚀 نماذج المشاريع</h2>
   <p class="muted">مساحة لعرض نماذج الأعمال والمواد المنفذة.</p>
-  <div class="grid">
+  <div class="grid" id="projectsGrid">
     <article class="card"><h3>مشاريع تعليمية</h3><p>نماذج لتوظيف الذكاء الاصطناعي في التعليم.</p></article>
     <article class="card"><h3>مشاريع مؤسسية</h3><p>أفكار وحلول تساعد على تطوير إجراءات العمل.</p></article>
     <article class="card"><h3>محتوى تفاعلي</h3><p>عروض ومواد تدريبية رقمية.</p></article>
@@ -123,8 +124,9 @@ select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);b
 
 <section class="content" id="library">
   <h2>📚 مكتبة الملفات</h2>
-  <p class="muted">مواد تعليمية وملفات تدريبية في الذكاء الاصطناعي.</p>
-  <div class="grid">
+  <p class="muted">مواد تعليمية وملفات تدريبية في الذكاء الاصطناعي: PDF وصور وفيديو وعروض PowerPoint.</p>
+  <p><button class="btn secondary" type="button" data-filter="all">الكل</button> <button class="btn secondary" type="button" data-filter="pdf">📄 PDF</button> <button class="btn secondary" type="button" data-filter="image">🖼️ صور</button> <button class="btn secondary" type="button" data-filter="video">🎬 فيديو</button> <button class="btn secondary" type="button" data-filter="presentation">📊 عروض</button></p>
+  <div class="grid" id="libraryGrid">
     <article class="card"><div class="symbol">📄</div><h3>ملفات PDF</h3><p>مذكرات وأدلة تدريبية.</p></article>
     <article class="card"><div class="symbol">🖼️</div><h3>مواد مرئية</h3><p>تصاميم وصور تعليمية.</p></article>
     <article class="card"><div class="symbol">🎬</div><h3>فيديو وعروض</h3><p>مقاطع تعليمية وشرائح تفاعلية.</p></article>
@@ -169,6 +171,30 @@ select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);b
     <button class="btn" type="submit">حفظ إعدادات الموقع</button>
     <p class="muted" id="settingsStatus" role="status"></p>
   </form>
+  <h3>📚 إضافة ملف إلى المكتبة</h3>
+  <form id="libraryForm">
+    <input name="title" placeholder="عنوان الملف" required maxlength="160">
+    <select name="category" required>
+      <option value="pdf">📄 ملف PDF</option>
+      <option value="image">🖼️ صورة / مادة مرئية</option>
+      <option value="video">🎬 فيديو</option>
+      <option value="presentation">📊 عرض PowerPoint</option>
+    </select>
+    <textarea name="description" placeholder="وصف مختصر (اختياري)" maxlength="1000"></textarea>
+    <input type="file" name="file" accept=".pdf,image/*,video/*,.ppt,.pptx" required>
+    <button class="btn" type="submit">رفع الملف إلى المكتبة</button>
+    <p class="muted" id="libraryStatus" role="status"></p>
+  </form>
+  <h3>🚀 إضافة مشروع إلى نماذج المشاريع</h3>
+  <form id="projectForm">
+    <input name="title" placeholder="عنوان المشروع" required maxlength="160">
+    <input name="category" placeholder="التصنيف، مثال: مشروع تعليمي" maxlength="80">
+    <textarea name="description" placeholder="وصف المشروع" maxlength="2000"></textarea>
+    <input name="link_url" type="url" placeholder="رابط المشروع (اختياري)">
+    <label class="muted">صورة المشروع (اختياري) <input type="file" name="image" accept="image/*"></label>
+    <button class="btn" type="submit">إضافة المشروع</button>
+    <p class="muted" id="projectStatus" role="status"></p>
+  </form>
   <h3>طلبات واستشارات العملاء</h3>
   <button class="btn secondary" type="button" id="refreshRequests">تحديث الطلبات</button>
   <div id="requestsList"><p class="muted">جارٍ التحميل...</p></div>
@@ -187,7 +213,7 @@ const db = configured ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPAB
 const gate=document.getElementById("gate"), adminSection=document.getElementById("admin"), adminNav=document.getElementById("adminNav"), logout=document.getElementById("logout");
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
 function enterClient(){gate.classList.add("hidden");sessionStorage.setItem("gamal_ai_role","client")}
-function enterAdmin(){gate.classList.add("hidden");adminSection.classList.remove("hidden");adminNav.classList.remove("hidden");logout.classList.remove("hidden");loadRequests()}
+let isAdmin=false;function enterAdmin(){isAdmin=true;gate.classList.add("hidden");adminSection.classList.remove("hidden");adminNav.classList.remove("hidden");logout.classList.remove("hidden");loadRequests();loadLibrary();loadProjects()}
 document.getElementById("enterClient").onclick=enterClient;
 document.getElementById("showAdminLogin").onclick=()=>{document.getElementById("gateChoice").classList.add("hidden");document.getElementById("adminLoginForm").classList.remove("hidden")};
 document.getElementById("backToChoice").onclick=()=>{document.getElementById("gateChoice").classList.remove("hidden");document.getElementById("adminLoginForm").classList.add("hidden")};
@@ -227,6 +253,59 @@ async function loadSettings(){if(!db)return;const {data}=await db.from("site_set
 document.getElementById("settingsForm").addEventListener("submit",async e=>{e.preventDefault();const st=document.getElementById("settingsStatus");if(!db){st.textContent="قاعدة البيانات غير مفعلة بعد.";return}
  const d=Object.fromEntries(new FormData(e.target).entries());const {error}=await db.from("site_settings").upsert({id:1,...d,updated_at:new Date().toISOString()});
  st.textContent=error?"تعذر الحفظ. تأكد أنك مدير الموقع المصرح.":"تم حفظ إعدادات الموقع.";if(!error)loadSettings()});
+
+const catIcon={pdf:"📄",image:"🖼️",video:"🎬",presentation:"📊"};
+let libraryItems=[],libraryFilter="all";
+function mediaHtml(it){
+ if(it.category==="image")return `<img class="media" src="${esc(it.file_url)}" alt="${esc(it.title)}" loading="lazy">`;
+ if(it.category==="video")return `<video class="media" src="${esc(it.file_url)}" controls preload="metadata"></video>`;
+ return `<div class="symbol">${catIcon[it.category]||"📁"}</div>`;
+}
+function renderLibrary(){
+ const box=document.getElementById("libraryGrid");
+ const items=libraryItems.filter(i=>libraryFilter==="all"||i.category===libraryFilter);
+ if(!items.length){box.innerHTML='<p class="muted">لا توجد ملفات في هذا القسم بعد.</p>';return}
+ box.innerHTML=items.map(it=>`<article class="card">${mediaHtml(it)}<h3>${esc(it.title)}</h3><p>${esc(it.description||"")}</p><a class="btn" href="${esc(it.file_url)}" target="_blank" rel="noopener">${it.category==="video"||it.category==="image"?"فتح / مشاهدة":"فتح / تحميل"}</a>${isAdmin?` <button class="btn secondary" type="button" data-del-library="${esc(it.id)}">حذف</button>`:""}</article>`).join("");
+ box.querySelectorAll("button[data-del-library]").forEach(b=>b.onclick=async()=>{const it=libraryItems.find(x=>x.id===b.dataset.delLibrary);if(!confirm("حذف هذا الملف من المكتبة؟"))return;if(it&&it.file_path)await db.storage.from("site-files").remove([it.file_path]);await db.from("library_items").delete().eq("id",b.dataset.delLibrary);loadLibrary()});
+}
+async function loadLibrary(){if(!db)return;const {data,error}=await db.from("library_items").select("*").order("created_at",{ascending:false});if(error)return;libraryItems=data||[];renderLibrary()}
+document.querySelectorAll("button[data-filter]").forEach(b=>b.onclick=()=>{libraryFilter=b.dataset.filter;renderLibrary()});
+async function uploadFile(file,folder){
+ const ext=(file.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"");
+ const path=folder+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;
+ const {error}=await db.storage.from("site-files").upload(path,file,{contentType:file.type||undefined});
+ if(error)throw error;
+ return {path,url:db.storage.from("site-files").getPublicUrl(path).data.publicUrl};
+}
+document.getElementById("libraryForm").addEventListener("submit",async e=>{
+ e.preventDefault();const st=document.getElementById("libraryStatus");if(!db)return;
+ const d=new FormData(e.target),file=d.get("file");
+ if(file.size>50*1024*1024){st.textContent="حجم الملف أكبر من 50 ميغابايت، وهو حد الخطة المجانية.";return}
+ st.textContent="جارٍ رفع الملف...";
+ try{const up=await uploadFile(file,"library");
+  const {error}=await db.from("library_items").insert({title:d.get("title"),category:d.get("category"),description:d.get("description"),file_url:up.url,file_path:up.path,file_name:file.name});
+  if(error)throw error;
+  e.target.reset();st.textContent="تمت إضافة الملف إلى المكتبة بنجاح.";loadLibrary();
+ }catch(err){st.textContent="تعذر الرفع. تأكد أن إعداد المكتبة تم تشغيله في قاعدة البيانات."}
+});
+let projectItems=[];
+function renderProjects(){
+ const box=document.getElementById("projectsGrid");if(!projectItems.length)return;
+ box.innerHTML=projectItems.map(pr=>`<article class="card">${pr.image_url?`<img class="media" src="${esc(pr.image_url)}" alt="${esc(pr.title)}" loading="lazy">`:'<div class="symbol">🚀</div>'}<h3>${esc(pr.title)}</h3>${pr.category?`<p class="muted">${esc(pr.category)}</p>`:""}<p>${esc(pr.description||"")}</p>${pr.link_url?`<a class="btn" href="${esc(pr.link_url)}" target="_blank" rel="noopener">عرض المشروع</a>`:""}${isAdmin?` <button class="btn secondary" type="button" data-del-project="${esc(pr.id)}">حذف</button>`:""}</article>`).join("");
+ box.querySelectorAll("button[data-del-project]").forEach(b=>b.onclick=async()=>{if(!confirm("حذف هذا المشروع؟"))return;await db.from("projects").delete().eq("id",b.dataset.delProject);loadProjects()});
+}
+async function loadProjects(){if(!db)return;const {data,error}=await db.from("projects").select("*").order("created_at",{ascending:false});if(error)return;projectItems=data||[];renderProjects()}
+document.getElementById("projectForm").addEventListener("submit",async e=>{
+ e.preventDefault();const st=document.getElementById("projectStatus");if(!db)return;
+ const d=new FormData(e.target),img=d.get("image");st.textContent="جارٍ إضافة المشروع...";
+ try{let image_url=null,image_path=null;
+  if(img&&img.size){const up=await uploadFile(img,"projects");image_url=up.url;image_path=up.path}
+  const {error}=await db.from("projects").insert({title:d.get("title"),category:d.get("category"),description:d.get("description"),link_url:d.get("link_url")||null,image_url,image_path});
+  if(error)throw error;
+  e.target.reset();st.textContent="تمت إضافة المشروع بنجاح.";loadProjects();
+ }catch(err){st.textContent="تعذر إضافة المشروع. تأكد أن إعداد المشاريع تم تشغيله في قاعدة البيانات."}
+});
+loadLibrary();loadProjects();
 loadSettings();
 (async()=>{if(db){const {data}=await db.auth.getSession();if(data.session){enterAdmin();return}}if(sessionStorage.getItem("gamal_ai_role")==="client")enterClient()})();
 </script>
